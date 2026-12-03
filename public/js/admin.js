@@ -182,7 +182,7 @@ formulario.addEventListener("submit", async (evento) => {
         mostrarTela("lista");
         await carregarProdutos();
 
-    }catch{
+    }catch(erro){
         console.error(erro);
         mostrarMensagem(erro.message, true);
     }
@@ -201,7 +201,7 @@ async function excluir(produto){
         await chamarApi("DELETE", `/${produto.id}`);
         mostrarMensagem("Produto Excluido.");
         await carregarProdutos();
-    }catch{
+    }catch(erro){
         mostrarMensagem(erro.message,true);
 
     }
