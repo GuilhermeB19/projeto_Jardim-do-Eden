@@ -54,7 +54,7 @@ function validar(produto: Produto):string {
 // Aqui o servidor confere com o Firebase se o token é verdadeiro.
 async function autenticar(req: Request, res: Response, next: NextFunction) {
 const cabecalho = req.headers.authorization ?? "";
-const token = cabecalho.replace("Bearer" , "");
+const token = cabecalho.replace("Bearer ", "").trim();
 try {
 await auth.verifyIdToken(token);
 next(); // tudo certo: segue para a rota

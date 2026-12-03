@@ -30,19 +30,32 @@ let idEmEdicao = null;
 // Faz uma requisição para a API enviando o token do usuário logado.
 // É esse token que o middleware autenticar confere no servidor.
 async function chamarApi(metodo, caminho, produto) {
-const token = await auth.currentUser.getIdToken();
-const resposta = await fetch(`/api/produtos${caminho}`, {
-method: metodo,
-headers: {
-"Content-Type": "application/json",
-Authorization: `Bearer ${token}`,
-},
-body: produto ? JSON.stringify(produto) : undefined,
-});
-if (resposta.status === 204) return null; // apagou: não há corpo na resposta
-const dados = await resposta.json();
-if (!resposta.ok) throw new Error(dados.erro);
-return dados;
+    const usuario = auth.currentUser;
+
+    if (!usuario) {
+        throw new Error("Você precisa estar logado.");
+    }
+
+    const token = await usuario.getIdToken();
+
+    const resposta = await fetch(`/api/produtos${caminho}`, {
+        method: metodo,
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+        body: produto ? JSON.stringify(produto) : undefined,
+    });
+
+    if (resposta.status === 204) return null;
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        throw new Error(dados.erro || "Erro na requisição.");
+    }
+
+    return dados;
 }
 
 
