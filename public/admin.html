@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Jardim do Éden</title>
+    <link rel="stylesheet" href="./css/estilo.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a class="marca" href="index.html"><img src="./assets/jardim-do-eden.png" alt="Jardim do Éden"></a>
+        <div class="topo-usuario">
+<span id="email-usuario" class="texto-suave"></span>
+<button type="button" id="botao-sair" class="botao botao-contorno">Sair</button>
+</div>
+    </header>
+
+   <!-- O painel começa escondido e só aparece depois de confirmar o login -->
+    <main id="painel" class="painel" hidden>
+        <nav class="menu-lateral">
+            <button type="button" id="menu-listar" class="menu-opcao ativo">Listar Produtos</button>
+            <button type="button" id="menu-cadastrar" class="menu-opcao">Cadastrar Produto</button>
+        </nav>
+
+        <div class="painel-conteudo">
+
+        <p id="mensagem" class="mensagem" hidden></p>
+        
+        <section id="tela-lista">
+            <h2>Produtos Cadastrados</h2>
+            <p id="aviso" class="aviso">Carregando...</p>
+
+            <ul id="lista-produtos" class="lista-admin"> </ul>
+        </section> 
+
+        <section id="tela-formulario" hidden> 
+            <form id="form-produto" class="cartao formulario">
+                <h2 id="titulo-form">Novo Produto</h2>
+
+                <label for="nome">Nome:</label>
+                <input type="text" name="nome" id="nome" required maxlength="80"/>
+
+                <label for="descricao">Descrição</label>
+                <textarea name="descricao" id="descricao" rows="3" required maxlength="300"></textarea>
+
+                <div class="duas-colunas">
+                    <div>
+                        <label for="preco">Preço:</label>
+                        <input type="number" name="preco" id="preco" required min="0" step="0.01" required/>
+                    </div>
+                    <div>
+                        <label for="quantidade">Quantidade:</label>
+                        <input type="number" name="quantidade" id="quantidade" required min="0" step="1" required/>
+                    </div>
+                </div>
+
+                <label for="fotoUrl">Link da Foto</label>
+                <input type="url" name="fotoUrl" id="fotoUrl" placeholder="https://..." required/>
+                <p class="dica">Cole o endereço de uma imagem da internet.</p>
+
+                <div class="acoes">
+                    <button type="submit" id="botao-salvar" class="botao">Cadastrar Produto</button>
+                    <button type="button" id="botao-cancelar" class="botao botao-contorno">Cancelar</button>
+                </div>
+            </form>    
+        </section>
+</div>
+    </main>
+
+    <!-- Modelo de uma linha da lista. O JavaScript copia este modelo para cada produto. -->
+     <template id="modelo-item">
+        <li class="item-admin">
+            <img class="item-foto" alt="">
+            <div class="item-admin-info">
+                <strong class="item-nome"></strong>
+                <span class="item-detalhes"></span>
+            </div>
+            <div class="item-admin-acoes">
+                <button type="button" class="botao botao-contorno botao-pequeno botao-editar">Editar</button>
+                <button type="button" class="botao botao-perigo botao-pequeno botao-excluir">Excluir</button>
+            </div>
+
+        </li>
+     </template>
+    
+     <script type="module" src="./js/admin.js"></script>
+
+</body>
+</html>

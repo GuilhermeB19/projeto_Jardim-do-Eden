@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardim do Éden</title>
+    <link rel="stylesheet" href="./css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="index.html"><img src="./assets/jardim-do-eden.png" alt="Jardim do Éden"></a>
+        <a class="botao botao-contorno" href="admin.html">Área de Administração</a>
+    </header>
+
+    <main>
+        <section class="destaque">
+            <h1>Bem-vindo ao Jardim do Éden</h1>
+            <p>Descubra a beleza da natureza em nosso jardim.</p>
+        </section>
+
+        <section class="conteudo">
+            <!-- Mensagem (carregando, lista vazia) aparecem aqui -->
+            <p id="aviso" class="aviso">Carregando produtos...</p>
+
+            <!-- Os cartões dos produtos são colocados aqui pelo JavaScript (js/index.js) -->
+             
+            <div id="lista-produtos" class="grade"></div>
+        </section>
+        
+        <footer class="rodape">Projeto de estudo - HTML, CSS, JS/TS, Express e Firebase</footer>
+    </main>
+        
+        <!-- Modelo de um cartão de produto, o que está dentre do <temlate> não aparece no página. O JavaScript copia este modelo para produto. -->
+
+        <template id="modelo-produto">
+            <article class="produto">
+                <img class="produto-foto" alt="">
+                <div class="produto-corpo">
+                    <h3 class="produto-nome"></h3>
+                    <p class="produto-descricao"></p>
+                    <div class="produto-rodape">
+                        <span class="preco"></span>
+                        <span class="etiqueta"></span>
+                    </div>                    
+                </div>
+            </article>
+        </template>    
+<script src="./js/index.js" defer></script>
+    
+</body>
+</html>
